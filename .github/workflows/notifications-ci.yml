@@ -1,0 +1,38 @@
+name: Notifications Microservice CI
+
+on:
+  push:
+    branches:
+      - development
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Test and Build Notifications
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build application
+        run: npm run build
+
+      - name: Upload notifications artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: entradasya-ms-notifications
+          path: dist/
+          retention-days: 7
